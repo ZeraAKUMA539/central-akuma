@@ -8,23 +8,23 @@ const LAST_RANK = RANKS.length - 1;
 const DEFAULT_STATE = {
   coins:1000, points:5000, projects:[], members:[],
   creatures:[], messages:[], purchases:[], background:"#111111",
-  profileName:"Zera AKUMA", profileBackground:"#111111",
-  creatorBaseName:"Zera AKUMA", creatorBaseRank:"Oméga Apocalypse Noir",
-  nameHistory:[], creatorRankIndex:26, creatorRankLevel:9999999,
+  profileName:"Créateur", profileBackground:"#111111",
+  creatorBaseName:"Créateur", creatorBaseRank:"Oméga Apocalypse Noir",
+  nameHistory:[], creatorRankIndex:0, creatorRankLevel:1,
   emblem:"◈ CENTRAL AKUMA", sanctions:[]
 };
-const STORAGE_KEY = "centralAkumaBeta10";
+const STORAGE_KEY = "centralAkumaBeta9";
 let state;
 try {
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem("centralAkumaBeta9") || "null");
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
   state = saved ? {...DEFAULT_STATE,...saved} : structuredClone(DEFAULT_STATE);
 } catch { state = structuredClone(DEFAULT_STATE); }
 
 if (!Array.isArray(state.members) || !state.members.length) {
-  state.members = [{name:state.profileName || "Zera AKUMA", rankIndex:26, rankLevel:9999999, role:"creator"}];
+  state.members = [{name:state.profileName || "Créateur", rankIndex:0, rankLevel:1, role:"creator"}];
 }
 state.members[0].role = "creator";
-state.profileName = "Zera AKUMA";\nstate.members[0].name = "Zera AKUMA";\nstate.members[0].rankIndex = 26;\nstate.members[0].rankLevel = 9999999;
+state.members[0].name = state.profileName || state.members[0].name || "Créateur";
 if (!Number.isInteger(state.members[0].rankIndex)) state.members[0].rankIndex = state.creatorRankIndex || 0;
 if (!Number.isInteger(state.members[0].rankLevel)) state.members[0].rankLevel = state.creatorRankLevel || 1;
 state.nameHistory = Array.isArray(state.nameHistory) ? state.nameHistory : [];
@@ -56,7 +56,7 @@ function rankOptions(selected){
 function page(name){
  const pages={
  home:()=>`<h2>Accueil</h2>
-  ${panel("Bienvenue dans CENTRAL AKUMA",`<p>Console personnelle de projets, membres, créatures et cosmétiques.</p><span class="tag">BÊTA 10</span>`)}
+  ${panel("Bienvenue dans CENTRAL AKUMA",`<p>Console personnelle de projets, membres, créatures et cosmétiques.</p><span class="tag">BÊTA 9</span>`)}
   <div class="card-grid">
    <div class="akuma-card"><b>Projets</b><p>${state.projects.length} projet(s)</p></div>
    <div class="akuma-card"><b>Membres</b><p>${state.members.length} membre(s) local(aux)</p></div>
@@ -88,16 +88,10 @@ function page(name){
   ${state.creatures.map(c=>`<div class="panel"><b>${esc(c.name)}</b><p>${esc(c.desc)}</p></div>`).join("")||`<p class="muted">Aucune créature créée.</p>`}`,
  pokedex:()=>`<h2>Pokédex</h2>${panel("Recherche Pokédex",`<input id="pokemonSearch" placeholder="Recherche un Pokémon par nom ou numéro..." oninput="filterPokemon()">`)}<div id="pokemonResults" class="card-grid"></div><p class="muted">Catalogue de démonstration : quelques entrées d'exemple.</p>`,
  emblem:()=>`<h2>Emblème</h2>${panel("Emblème CENTRAL AKUMA",`<div style="font-size:28px;color:#ef233c;text-align:center;padding:24px">${esc(state.emblem)}</div><input id="emblemText" value="${esc(state.emblem)}" placeholder="Nom de l'emblème"><button onclick="saveEmblem()">Modifier l'emblème</button>`)}`,
- shop:()=>`<h2>Boutiques AKUMA</h2>
-<div class="shop-tabs"><button onclick="showShop('classic')">🛒 Classique</button><button onclick="showShop('premium')">✦ Premium</button></div>
-<section id="classicShop" class="shop-scene"><div class="vendor"><div class="vendor-avatar">🧑‍💼</div><div class="speech"><b>Marchand AKUMA</b><br>Bienvenue ! Les raretés supérieures sont plus difficiles à trouver.</div></div>
-<div class="shop-toolbar"><b>🛒 Boutique classique</b><span>${state.coins} Coins</span></div><button onclick="rollClassic()">Découvrir une offre aléatoire</button><div id="classicOffer" class="akuma-card">Découvre une offre !</div>
-${classicShop.map(g=>`<details><summary>${esc(g.name)}</summary><div class="card-grid">${g.items.map(([n,v])=>`<div class="akuma-card"><b>${esc(n)}</b><p>${v} Coins</p><button onclick="buy('coins',${v},'${esc(n)}')">Acheter</button></div>`).join("")}</div></details>`).join("")}</section>
-<section id="violetShop" class="shop-scene violet-shop" hidden><div class="shop-toolbar"><b>💜 Boutique violette secrète</b></div><p>Commun 20 · Rare 17 · Épique 14 · Légendaire 10 · Master 7 · AKUMA Storm 5 · Apocalypse Dead 3</p>
-${classicShop.map((g,i)=>`<details open><summary>${esc(g.name)} — ${[20,17,14,10,7,5,3][i]} disponibles</summary>${g.items.map(([n,v])=>`<p>${esc(n)} violet — ${v} Coins <button onclick="buy('coins',${v},'${esc(n)} violet')">Acheter</button></p>`).join("")}</details>`).join("")}</section>
-<section id="premiumShop" class="shop-scene premium-shop" hidden><div class="shop-toolbar"><b>✦ Boutique Premium</b><span>${state.points} Points</span></div><p>Sélectionne un personnage pour changer le fond animé.</p><div id="premiumStage" class="premium-stage">UNIVERS PREMIUM</div>
-<div class="card-grid">${animeCatalog.map(([n,v],i)=>`<div class="akuma-card"><b>${esc(n)}</b><p>${v.toLocaleString("fr-FR")} Points</p><button onclick="selectPremium(${i})">Sélectionner</button><button onclick="buy('points',${v},'Skin ${esc(n)}')">Acheter</button></div>`).join("")}</div></section>
-${state.purchases.length?panel("Mes achats",state.purchases.map(p=>`<p>${esc(p)}</p>`).join("")):""}`,
+ shop:()=>`<h2>Boutique</h2>
+  ${panel("Boutique classique — AKUMA Coins",`<p>Solde : <b>${state.coins} Coins</b></p>${classicShop.map(group=>`<details><summary>${esc(group.name)}</summary><div class="card-grid">${group.items.map(([n,v])=>`<div class="akuma-card"><b>${esc(n)}</b><p>${v} Coins</p><button onclick="buy('coins',${v},'${esc(n)}')">Acheter</button></div>`).join("")}</div></details>`).join("")}`)}
+  ${panel("◈ Apocalypse Noir — AKUMA Points",`<p>Solde : <b>${state.points} Points</b></p><p>Cosmétiques de prestige : personnages d’anime en articles de démonstration.</p><div class="card-grid">${animeCatalog.map(([n,v])=>`<div class="akuma-card"><b>${esc(n)}</b><p>${v.toLocaleString("fr-FR")} Points</p><button onclick="buy('points',${v},'Skin ${esc(n)}')">Acheter</button></div>`).join("")}</div>`)}
+  ${state.purchases.length?panel("Mes achats",state.purchases.map(p=>`<p>${esc(p)}</p>`).join("")):""}`,
  creator:()=>`<h2>Espace Créateur</h2>
   ${panel("Profil Créateur",`<p><b>Nom visible :</b> ${esc(state.profileName)}</p><p><b>Grade :</b> ${esc(memberRank(state.members[0]))}</p><p class="muted">Les autres membres voient ton nom visible. Ton nom et ton grade d’origine restent conservés dans le profil local.</p>
    <p><b>Nom de base :</b> ${esc(state.creatorBaseName)}<br><b>Grade de base :</b> ${esc(state.creatorBaseRank)}</p>
@@ -117,9 +111,7 @@ ${state.purchases.length?panel("Mes achats",state.purchases.map(p=>`<p>${esc(p)}
   </div>`).join(""))}
   ${panel("Créer un grade personnalisé",`<input id="customRankName" placeholder="Nom du nouveau grade"><button onclick="addCustomRank()">Ajouter à la liste après les grades existants</button><p class="muted">Les 27 grades officiels restent dans leur ordre. Les grades personnalisés sont ajoutés après.</p>`)}
   ${panel("Gestion des sanctions (démo)",`<input id="sanctionName" placeholder="Nom du membre concerné"><input id="sanctionReason" placeholder="Motif"><button onclick="addSanction()">Enregistrer une sanction</button>${state.sanctions.map(s=>`<p>${esc(s.name)} — ${esc(s.reason)}</p>`).join("")}`)}
-  <div class="creator-secret-zone"><button class="secret-trigger" onclick="openVioletSecret()">•</button></div>
   <p class="muted">Attention : les outils de gestion sont uniquement locaux. Il n’y a pas encore de comptes sécurisés ni de synchronisation entre utilisateurs.</p>`,
- profile:()=>`<h2>Profil</h2>${panel("Profil Créateur",`<div class="profile-banner"><h2>${esc(state.profileName)}</h2><b>Oméga Apocalypse Noir</b><p>Niveau : 9 999 999</p></div>`)}`,
  settings:()=>`<h2>Paramètres</h2>
   ${panel("Profil",`<label>Nom du profil</label><input id="profileName" value="${esc(state.profileName)}"><label>Fond personnel</label><input id="profileBg" type="color" value="${state.profileBackground}"><button onclick="saveProfile()">Enregistrer mon profil</button>`)}
   ${panel("Fond général de l’application",`<input id="appBg" type="color" value="${state.background}"><button onclick="saveBackground()">Appliquer</button>`)}
@@ -155,12 +147,7 @@ const pokemonSamples=[
  ["0644","Zekrom","Dragon / Électrik"],["0717","Yveltal","Ténèbres / Vol"],["0887","Éthernatos","Poison / Dragon"],
  ["0898","Sylveroy","Psy / Plante"],["1000","Gromago","Acier / Spectre"]
 ];
-let activeShop="classic";
-function showShop(which){["classic","violet","premium"].forEach(x=>{const el=document.querySelector("#"+x+"Shop");if(el)el.hidden=x!==which;});}
-function openVioletSecret(){showShop("violet");}
-function rollClassic(){const weights=[55,25,12,5,2,.8,.2];let r=Math.random()*100,i=0;for(;i<weights.length;i++){r-=weights[i];if(r<=0)break;}i=Math.min(i,6);const g=classicShop[i],it=g.items[Math.floor(Math.random()*g.items.length)],el=document.querySelector("#classicOffer");if(el)el.innerHTML=`<b>${g.name} : ${esc(it[0])}</b><p>${it[1]} Coins</p><button onclick="buy('coins',${it[1]},'${esc(it[0])}')">Acheter</button>`;}
-function selectPremium(i){const it=animeCatalog[i],el=document.querySelector("#premiumStage");if(!el)return;const colors=["#65051b","#10245e","#4b176c","#07503f","#74400a","#181818"];el.style.setProperty("--premium-hue",colors[i%colors.length]);el.innerHTML=`<div><h2>${esc(it[0])}</h2><p>Ambiance premium animée</p></div>`;}
-\nfunction filterPokemon(){
+function filterPokemon(){
  const input=document.querySelector("#pokemonSearch"),target=document.querySelector("#pokemonResults");
  if(!input||!target)return;const q=input.value.toLowerCase();
  target.innerHTML=pokemonSamples.filter(p=>p.join(" ").toLowerCase().includes(q)).map(p=>`<div class="akuma-card"><b>#${p[0]} — ${p[1]}</b><p>${p[2]}</p></div>`).join("")||"<p>Aucun résultat.</p>";
@@ -254,7 +241,7 @@ function addSanction(){
 }
 function exportData(){
  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob);
- const a=document.createElement("a");a.href=url;a.download="central-akuma-beta10.json";a.click();URL.revokeObjectURL(url);
+ const a=document.createElement("a");a.href=url;a.download="central-akuma-beta9.json";a.click();URL.revokeObjectURL(url);
 }
 function resetApp(){
  if(!confirm("Réinitialiser toutes les données locales de la démo ?"))return;
