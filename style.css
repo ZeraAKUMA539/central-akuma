@@ -34,6 +34,20 @@ summary{cursor:pointer;color:#ff8795;font-weight:700}
 }
 \n/* CENTRAL AKUMA BÊTA 10 */\nbody{background:#080609;color:#f5eeee}aside{background:linear-gradient(#080008dd,#160008e8),url("assets/brand.jpg") center/cover}main{background:linear-gradient(#080609bb,#080609e8),url("assets/hq.jpg") center top/cover fixed}.panel,.akuma-card{background:#171216ed}.shop-tabs{display:flex;gap:8px;flex-wrap:wrap}.shop-scene{padding:14px;border:1px solid #78182d;border-radius:14px;background:#100b10ed;margin:12px 0}.vendor{display:flex;gap:12px;align-items:center}.vendor-avatar{font-size:36px;background:#321018;padding:10px;border-radius:50%}.speech{background:#30252d;border:1px solid #a34a61;border-radius:12px;padding:12px;flex:1}.shop-toolbar{display:flex;justify-content:space-between;color:#ff6578;gap:12px;flex-wrap:wrap}.violet-shop{background:linear-gradient(135deg,#160523,#35105a,#18052c);border-color:#b56aff}.premium-stage{--premium-hue:#5b0718;min-height:200px;display:grid;place-items:center;text-align:center;border-radius:14px;background:radial-gradient(circle,var(--premium-hue),#050408 70%);animation:pulse 6s ease-in-out infinite;border:1px solid #ff526d}@keyframes pulse{50%{filter:hue-rotate(70deg) brightness(1.3)}}.profile-banner{padding:18px;background:linear-gradient(110deg,#260710,#09090d);border-radius:12px}.creator-secret-zone{height:20px;display:flex;justify-content:flex-end}.secret-trigger{opacity:.025;border:0;background:transparent;width:12px;height:12px;padding:0}[hidden]{display:none!important}@media(max-width:650px){main{background-attachment:scroll}}
 
-/* Hotspot invisible de la boutique violette secrète, accessible depuis toutes les pages */
-#violetHotspot{position:fixed;right:0;bottom:0;width:48px;height:48px;padding:0;margin:0;border:0;border-radius:0;background:transparent;opacity:0;cursor:pointer;z-index:99999;}
-#violetHotspot:focus{outline:none;}
+/* CENTRAL AKUMA — hotspot secret invisible, présent sur toutes les pages */
+#violetHotspot {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 99999;
+}
+#violetHotspot:focus { outline: none; }

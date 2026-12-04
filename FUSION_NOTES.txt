@@ -1,0 +1,23 @@
+CENTRAL AKUMA — BÊTA 10 FUSION
+
+Base utilisée : CENTRAL_AKUMA_BETA10(2).zip.
+
+Fonctionnalités conservées et regroupées depuis les versions antérieures :
+- Bêta 7 : accueil, projets, membres, créatures, boutique, paramètres et personnalisation du fond.
+- Bêta 8 : discussions, suppression de projets, gestion des membres, Pokédex de démonstration,
+  emblème, profil, sanctions, export et réinitialisation des données locales.
+- Bêta 8 Grades : système de grades et gestion des niveaux.
+- Bêta 9 : progression et promotion des membres, profil Créateur, changement de nom,
+  historique des noms, grades personnalisés et gestion avancée des niveaux.
+- Bêta 10 : boutique classique à raretés, boutique Premium, catalogue de personnages,
+  boutique violette secrète et système de monnaies.
+
+Modification de fusion :
+- La boutique violette secrète peut être ouverte depuis toutes les pages en touchant le coin
+  inférieur droit de l'écran.
+- Le point secret visible dans l'Espace Créateur a été retiré.
+- Le hotspot est invisible.
+
+Note technique :
+Cette application reste un prototype local. Les données stockées dans le navigateur ne sont
+pas automatiquement partagées entre plusieurs membres ou appareils.

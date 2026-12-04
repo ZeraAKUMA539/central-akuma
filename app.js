@@ -117,6 +117,7 @@ ${state.purchases.length?panel("Mes achats",state.purchases.map(p=>`<p>${esc(p)}
   </div>`).join(""))}
   ${panel("Créer un grade personnalisé",`<input id="customRankName" placeholder="Nom du nouveau grade"><button onclick="addCustomRank()">Ajouter à la liste après les grades existants</button><p class="muted">Les 27 grades officiels restent dans leur ordre. Les grades personnalisés sont ajoutés après.</p>`)}
   ${panel("Gestion des sanctions (démo)",`<input id="sanctionName" placeholder="Nom du membre concerné"><input id="sanctionReason" placeholder="Motif"><button onclick="addSanction()">Enregistrer une sanction</button>${state.sanctions.map(s=>`<p>${esc(s.name)} — ${esc(s.reason)}</p>`).join("")}`)}
+  
   <p class="muted">Attention : les outils de gestion sont uniquement locaux. Il n’y a pas encore de comptes sécurisés ni de synchronisation entre utilisateurs.</p>`,
  profile:()=>`<h2>Profil</h2>${panel("Profil Créateur",`<div class="profile-banner"><h2>${esc(state.profileName)}</h2><b>Oméga Apocalypse Noir</b><p>Niveau : 9 999 999</p></div>`)}`,
  settings:()=>`<h2>Paramètres</h2>
