@@ -24,7 +24,10 @@ if (!Array.isArray(state.members) || !state.members.length) {
   state.members = [{name:state.profileName || "Zera AKUMA", rankIndex:26, rankLevel:9999999, role:"creator"}];
 }
 state.members[0].role = "creator";
-state.profileName = "Zera AKUMA";\nstate.members[0].name = "Zera AKUMA";\nstate.members[0].rankIndex = 26;\nstate.members[0].rankLevel = 9999999;
+state.profileName = "Zera AKUMA";
+state.members[0].name = "Zera AKUMA";
+state.members[0].rankIndex = 26;
+state.members[0].rankLevel = 9999999;
 if (!Number.isInteger(state.members[0].rankIndex)) state.members[0].rankIndex = state.creatorRankIndex || 0;
 if (!Number.isInteger(state.members[0].rankLevel)) state.members[0].rankLevel = state.creatorRankLevel || 1;
 state.nameHistory = Array.isArray(state.nameHistory) ? state.nameHistory : [];
@@ -160,7 +163,8 @@ function showShop(which){["classic","violet","premium"].forEach(x=>{const el=doc
 function openVioletSecret(){page("shop");showShop("violet");}
 function rollClassic(){const weights=[55,25,12,5,2,.8,.2];let r=Math.random()*100,i=0;for(;i<weights.length;i++){r-=weights[i];if(r<=0)break;}i=Math.min(i,6);const g=classicShop[i],it=g.items[Math.floor(Math.random()*g.items.length)],el=document.querySelector("#classicOffer");if(el)el.innerHTML=`<b>${g.name} : ${esc(it[0])}</b><p>${it[1]} Coins</p><button onclick="buy('coins',${it[1]},'${esc(it[0])}')">Acheter</button>`;}
 function selectPremium(i){const it=animeCatalog[i],el=document.querySelector("#premiumStage");if(!el)return;const colors=["#65051b","#10245e","#4b176c","#07503f","#74400a","#181818"];el.style.setProperty("--premium-hue",colors[i%colors.length]);el.innerHTML=`<div><h2>${esc(it[0])}</h2><p>Ambiance premium animée</p></div>`;}
-\nfunction filterPokemon(){
+
+function filterPokemon(){
  const input=document.querySelector("#pokemonSearch"),target=document.querySelector("#pokemonResults");
  if(!input||!target)return;const q=input.value.toLowerCase();
  target.innerHTML=pokemonSamples.filter(p=>p.join(" ").toLowerCase().includes(q)).map(p=>`<div class="akuma-card"><b>#${p[0]} — ${p[1]}</b><p>${p[2]}</p></div>`).join("")||"<p>Aucun résultat.</p>";
